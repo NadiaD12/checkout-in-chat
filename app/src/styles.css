@@ -112,6 +112,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .ask{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}.ask q{display:block;font-style:italic;margin-bottom:4px}.ask small{color:var(--sub)}
 .fine{font-size:13px;color:var(--sub)}
+/* Agent suggestion: proposed by the assistant, decided by a manager */
+.sg{border:1px solid var(--line);border-left:4px solid var(--b);border-radius:12px;padding:16px 18px;margin-bottom:24px;background:#fff}
+.sg-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}.sg-head small{color:var(--sub);font-size:13px}
+.sg-pill{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 10px;border-radius:999px;background:var(--bs);color:var(--b2)}
+.sg-pill.ok{background:#e4f3ea;color:#1f6b40}.sg-pill.off{background:#efece8;color:var(--sub)}
+.sg h3{font:700 18px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.sg-why{margin:0 0 14px;padding-left:18px;font-size:14px;color:var(--ink)}.sg-why li{margin:2px 0}
+.sg-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sg-btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.sg-btn:hover{background:var(--ui2)}
+.sg-btn.primary{background:var(--b);border-color:var(--b);color:var(--bt)}.sg-btn.primary:hover{background:var(--b2)}
+.sg-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sg-qty button{width:40px;min-height:40px;border:0;background:#fff;font-size:18px;color:var(--ink);cursor:pointer}.sg-qty button:disabled{color:#c9c3bb;cursor:default}
+.sg-qty output{min-width:2.4em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.sg-reasons{border:0;margin:0;padding:0}.sg-reasons legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.sg-reasons label{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;cursor:pointer}.sg-reasons input{accent-color:var(--b);width:16px;height:16px}.sg-reasons .sg-act{margin-top:10px}
+.sg-done{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.sg-done p{margin:0;font-size:14px;flex:1 1 22em}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px 28px;margin-top:30px}
 .notes h3{font:700 17px "Inter Tight",sans-serif;margin:0 0 4px}.notes p{margin:0;color:var(--muted);font-size:15px}
 .foot{margin-top:26px;color:var(--muted);font-size:13px}

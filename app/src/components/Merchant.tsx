@@ -1,5 +1,6 @@
 import type { Theme } from "../types";
 import { STORES } from "../data";
+import { Approval } from "./Approval";
 
 export function Merchant({ theme }: { theme: Theme }) {
   const { kpis, reasons, asks } = STORES[theme.store].merchant;
@@ -8,6 +9,8 @@ export function Merchant({ theme }: { theme: Theme }) {
     <section className="merch" aria-label="Merchant insights">
       <h2>What shoppers asked for this week</h2>
       <p>Every chat becomes a signal: see what customers want, in their own words, including what you don't sell yet.</p>
+      {/* Keyed by store so switching brands starts a fresh, undecided suggestion. */}
+      <Approval key={theme.store} theme={theme} />
       <div className="kpis">
         {kpis.map(([v, l]) => (
           <div className="kpi" key={l}>

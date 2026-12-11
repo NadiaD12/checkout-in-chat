@@ -45,7 +45,24 @@ export interface StoreData {
     kpis: [value: string, label: string][];
     reasons: [label: string, pct: number][];
     asks: [question: string, detail: string][];
+    /** A stock move the agent proposes from chat demand. Nothing moves until a manager approves it. */
+    transfer: Transfer;
   };
+}
+
+export interface Transfer {
+  /** The sold-out option shoppers keep asking for. */
+  item: string;
+  /** Shoppers who asked for it in chat this week. */
+  asked: number;
+  /** The physical store that has it. */
+  from: string;
+  onHand: number;
+  soldLastWeek: number;
+  /** Units the agent suggests moving to online stock. */
+  suggest: number;
+  /** When moved stock would be live online. */
+  arrives: string;
 }
 
 export const STORES: Record<StoreId, StoreData> = {
@@ -114,6 +131,7 @@ export const STORES: Record<StoreId, StoreData> = {
         ["Is there an extra-long version?", "17 shoppers · not in catalogue"],
         ["Can I get it gift wrapped?", "9 shoppers · not offered yet"],
       ],
+      transfer: { item: "Grip Pro Mat · Sage", asked: 41, from: "Queen St studio", onHand: 14, soldLastWeek: 2, suggest: 8, arrives: "Thursday" },
     },
   },
 
@@ -182,6 +200,7 @@ export const STORES: Record<StoreId, StoreData> = {
         ["Which plants are safe for cats?", "24 shoppers · no pet-safe filter yet"],
         ["Can you deliver to my office?", "11 shoppers · home delivery only"],
       ],
+      transfer: { item: "Snake Plant · Stone pot", asked: 33, from: "Leslieville shop", onHand: 12, soldLastWeek: 3, suggest: 8, arrives: "Wednesday" },
     },
   },
 
@@ -250,6 +269,7 @@ export const STORES: Record<StoreId, StoreData> = {
         ["Is there a petite length?", "19 shoppers · not in catalogue"],
         ["Does it come in navy?", "12 shoppers · not offered yet"],
       ],
+      transfer: { item: "Long Wool Coat · Black · S", asked: 52, from: "Yorkville store", onHand: 7, soldLastWeek: 1, suggest: 5, arrives: "Friday" },
     },
   },
 };
@@ -272,4 +292,5 @@ export const NOTES: [title: string, body: string][] = [
   ["Nothing is bought without a tap", "The assistant prepares the order, but the shopper confirms the total, address and card before anything is charged."],
   ["It recovers instead of failing", "When an item is sold out, it offers what ships today or the restock date, never a dead end."],
   ["A person is one tap away", "“Talk to a person” stays in the header, and the team sees the whole conversation."],
+  ["Agents suggest, people decide", "The assistant can propose moving stock from a store to meet chat demand, but a manager approves every transfer before anything moves."],
 ];

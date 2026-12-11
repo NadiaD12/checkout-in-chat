@@ -44,6 +44,7 @@ export default function App() {
       if (preset) setTheme({ ...preset });
     };
     if (location.hash === "#brand-kit") setView("kit");
+    if (location.hash === "#merchant") setView("mer");
     if (location.hash === "#play") window.setTimeout(() => play(), 600);
     const to = { picks: 1, soldout: 2, cart: 3, confirm: 4 }[params.get("to") ?? ""];
     if (to) window.setTimeout(() => void convo.jumpTo(to), 50);
